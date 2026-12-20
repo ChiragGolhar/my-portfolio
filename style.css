@@ -41,7 +41,7 @@ a {
     justify-content: space-between;
     gap: 24px;
     border-bottom: 1px solid var(--border);
-    background: #090909;
+    background: rgba(9, 9, 9, 0.75);
 }
 
 .logo {
