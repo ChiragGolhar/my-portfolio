@@ -103,6 +103,10 @@ footer a:hover {
     align-items: center;
     justify-content: space-between;
     gap: 55px;
+
+    background:
+        linear-gradient(rgba(16, 18, 22, 0.35), rgba(16, 18, 22, 0.35)),
+        url("./tech-bg.png") center / cover no-repeat;
 }
 
 .hero-content {
