@@ -1,13 +1,13 @@
 
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
-/* ==============================
+/* =================================
    ROOT VARIABLES
-================================ */
+================================= */
 
 :root {
     --background: #101216;
-    --surface: #171a1f;
+    --surface: rgba(23, 26, 31, 0.88);
     --surface-light: #20242b;
     --text: #f4f4f4;
     --muted: #b7b7b7;
@@ -16,9 +16,9 @@
     --border: #30343b;
 }
 
-/* ==============================
-   GLOBAL STYLING
-================================ */
+/* =================================
+   GLOBAL
+================================= */
 
 * {
     margin: 0;
@@ -27,16 +27,30 @@
     scroll-behavior: smooth;
 }
 
+html {
+    scroll-padding-top: 90px;
+}
+
 body {
     font-family: 'Inter', sans-serif;
-    background-color: var(--background);
-    background-image: url("./tech-bg.png");
-    background-size: cover;
-    background-position: center;
-    background-attachment: fixed;
-    background-repeat: no-repeat;
     color: var(--text);
-    line-height: 1.6;
+    background-color: var(--background);
+
+    /* ONE CONTINUOUS BACKGROUND */
+    background-image:
+        linear-gradient(
+            rgba(10, 12, 16, 0.30),
+            rgba(10, 12, 16, 0.30)
+        ),
+        url("./bg.png");
+
+    background-size: cover;
+    background-position: center top;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
+    line-height: 1.7;
+    overflow-x: hidden;
 }
 
 a {
@@ -52,9 +66,9 @@ p {
     color: var(--muted);
 }
 
-/* ==============================
-   HEADER / NAVBAR
-================================ */
+/* =================================
+   HEADER
+================================= */
 
 .header {
     width: 100%;
@@ -87,6 +101,10 @@ p {
     color: var(--orange);
 }
 
+/* =================================
+   NAVIGATION
+================================= */
+
 .navbar {
     display: flex;
     justify-content: center;
@@ -103,6 +121,10 @@ p {
     transition: color 0.3s ease;
 }
 
+.navbar a:hover {
+    color: var(--orange);
+}
+
 .navbar a::after {
     content: "";
     position: absolute;
@@ -114,17 +136,13 @@ p {
     transition: width 0.3s ease;
 }
 
-.navbar a:hover {
-    color: var(--orange);
-}
-
 .navbar a:hover::after {
     width: 100%;
 }
 
-/* ==============================
+/* =================================
    BUTTONS
-================================ */
+================================= */
 
 .header-btn,
 .btn {
@@ -135,7 +153,12 @@ p {
     font-size: 13px;
     font-weight: 600;
 
-    background: linear-gradient(110deg, var(--red), var(--orange));
+    background: linear-gradient(
+        110deg,
+        var(--red),
+        var(--orange)
+    );
+
     color: white;
 
     box-shadow: 0 0 18px rgba(255, 106, 0, 0.2);
@@ -155,9 +178,9 @@ p {
     color: var(--orange);
 }
 
-/* ==============================
+/* =================================
    HERO SECTION
-================================ */
+================================= */
 
 .hero {
     min-height: 610px;
@@ -168,12 +191,9 @@ p {
     justify-content: space-between;
     gap: 55px;
 
-    background:
-    linear-gradient(
-        rgba(16, 18, 22, 0.42),
-        rgba(16, 18, 22, 0.42)
-    ),
-    url("./bg.png") center / cover no-repeat;
+    /* IMPORTANT: NO SECOND BACKGROUND */
+    background: transparent;
+}
 
 .hero-content {
     max-width: 610px;
@@ -202,6 +222,7 @@ p {
     margin: 8px 0 16px;
     font-size: clamp(22px, 3vw, 32px);
     font-weight: 600;
+    line-height: 1.5;
 }
 
 .intro {
@@ -209,12 +230,11 @@ p {
     font-size: 15px;
     line-height: 1.9;
     max-width: 570px;
-    margin: 0;
 }
 
-/* ==============================
-   HERO SOCIAL LINKS
-================================ */
+/* =================================
+   SOCIAL LINKS
+================================= */
 
 .social-links,
 .hero-buttons,
@@ -231,10 +251,11 @@ p {
 .contact-links a {
     border: 1px solid #555;
     color: white;
+
     border-radius: 25px;
     padding: 10px 20px;
-    font-size: 13px;
 
+    font-size: 13px;
     transition: all 0.3s ease;
 }
 
@@ -246,12 +267,13 @@ p {
     transform: translateY(-3px);
 }
 
-/* ==============================
+/* =================================
    PROFILE IMAGE
-================================ */
+================================= */
 
 .profile-wrap {
     flex: 0 0 340px;
+
     display: flex;
     justify-content: center;
     align-items: center;
@@ -284,26 +306,18 @@ p {
     display: block;
 }
 
-.initials {
-    color: var(--orange);
-    font-size: 76px;
-    font-weight: 800;
-    letter-spacing: -5px;
-}
-
-.profile-circle p {
-    color: var(--muted);
-    font-size: 11px;
-    letter-spacing: 3px;
-}
-
-/* ==============================
-   GENERAL SECTIONS
-================================ */
+/* =================================
+   ALL SECTIONS
+================================= */
 
 .section {
     padding: 85px 10%;
-    border-top: 1px solid rgba(255, 255, 255, 0.06);
+
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+
+    /* SHOW SAME BODY BACKGROUND */
+    background: transparent;
+
     scroll-margin-top: 85px;
 }
 
@@ -327,15 +341,15 @@ p {
     color: var(--orange);
 }
 
-/* ==============================
-   ABOUT SECTION
-================================ */
+/* =================================
+   ABOUT
+================================= */
 
 .about-card {
     max-width: 850px;
     margin: auto;
 
-    background: rgba(23, 26, 31, 0.94);
+    background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 14px;
 
@@ -355,9 +369,9 @@ p {
     margin: 10px 0;
 }
 
-/* ==============================
-   EDUCATION / PROJECT CARDS
-================================ */
+/* =================================
+   EDUCATION AND PROJECT CARDS
+================================= */
 
 .info-grid {
     display: grid;
@@ -368,7 +382,7 @@ p {
 .info-card {
     position: relative;
 
-    background: rgba(23, 26, 31, 0.94);
+    background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 14px;
 
@@ -379,7 +393,7 @@ p {
 
 .info-card:hover {
     border-color: var(--orange);
-    transform: translateY(-6px);
+    transform: translateY(-5px);
 
     box-shadow:
         0 10px 25px rgba(0, 0, 0, 0.25);
@@ -408,9 +422,9 @@ p {
     font-weight: 600;
 }
 
-/* ==============================
-   SKILLS SECTION
-================================ */
+/* =================================
+   SKILLS
+================================= */
 
 .skills-grid {
     display: grid;
@@ -419,7 +433,7 @@ p {
 }
 
 .skill {
-    background: rgba(23, 26, 31, 0.96);
+    background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 10px;
 
@@ -447,9 +461,9 @@ p {
     text-align: center;
 }
 
-/* ==============================
-   PROJECT SECTION
-================================ */
+/* =================================
+   PROJECTS
+================================= */
 
 .project-type {
     color: var(--orange);
@@ -461,9 +475,12 @@ p {
 .text-link {
     display: inline-block;
     color: var(--orange);
+
     margin-top: 15px;
+
     font-size: 14px;
     font-weight: 600;
+
     transition: all 0.3s ease;
 }
 
@@ -472,9 +489,9 @@ p {
     transform: translateX(4px);
 }
 
-/* ==============================
-   CONTACT SECTION
-================================ */
+/* =================================
+   CONTACT
+================================= */
 
 .contact-section {
     text-align: center;
@@ -483,17 +500,17 @@ p {
 .contact-copy {
     color: var(--muted);
     font-size: 15px;
-    margin: 0 auto;
     max-width: 550px;
+    margin: 0 auto;
 }
 
 .contact-links {
     justify-content: center;
 }
 
-/* ==============================
+/* =================================
    FOOTER
-================================ */
+================================= */
 
 footer {
     border-top: 1px solid var(--border);
@@ -505,7 +522,7 @@ footer {
     justify-content: space-between;
     gap: 15px;
 
-    background: rgba(9, 9, 9, 0.8);
+    background: rgba(9, 9, 9, 0.85);
 
     color: #999;
     font-size: 13px;
@@ -524,9 +541,9 @@ footer a:hover {
     color: white;
 }
 
-/* ==============================
+/* =================================
    TABLET RESPONSIVENESS
-================================ */
+================================= */
 
 @media (max-width: 900px) {
 
@@ -545,6 +562,7 @@ footer a:hover {
         padding: 65px 7%;
         flex-direction: column-reverse;
         text-align: center;
+        gap: 35px;
     }
 
     .hero-content {
@@ -574,9 +592,9 @@ footer a:hover {
     }
 }
 
-/* ==============================
+/* =================================
    MOBILE RESPONSIVENESS
-================================ */
+================================= */
 
 @media (max-width: 600px) {
 
@@ -604,7 +622,6 @@ footer a:hover {
     .hero {
         min-height: auto;
         padding: 55px 7%;
-        gap: 35px;
     }
 
     .hero h1 {
@@ -663,11 +680,12 @@ footer a:hover {
     }
 }
 
-/* ==============================
-   ACCESSIBILITY
-================================ */
+/* =================================
+   REDUCED MOTION
+================================= */
 
 @media (prefers-reduced-motion: reduce) {
+
     *,
     *::before,
     *::after {
