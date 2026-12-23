@@ -169,12 +169,11 @@ p {
     gap: 55px;
 
     background:
-        linear-gradient(
-            rgba(16, 18, 22, 0.42),
-            rgba(16, 18, 22, 0.42)
-        ),
-        url("./tech-bg.png") center / cover no-repeat;
-}
+    linear-gradient(
+        rgba(16, 18, 22, 0.42),
+        rgba(16, 18, 22, 0.42)
+    ),
+    url("./bg.png") center / cover no-repeat;
 
 .hero-content {
     max-width: 610px;
